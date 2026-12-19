@@ -1,184 +1,227 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
 
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-}
-
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
-}
-
-#center {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
-}
-
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
-}
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
-  position: relative;
+/* Основные настройки приложения */
+#root {
   width: 100%;
+  min-height: 100vh;
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
+* {
+  box-sizing: border-box;
+}
+
+.App {
+  width: min(900px, calc(100% - 32px));
+  margin: 40px auto;
+  padding: 36px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(35, 30, 70, 0.08);
+  color: #25243a;
+  font-family: Arial, sans-serif;
+}
+
+/* Заголовки */
+.App h1 {
+  margin: 0 0 28px;
+  text-align: center;
+  font-size: 34px;
+  color: #5143a8;
+}
+
+.App h2 {
+  margin: 30px 0 18px;
+  font-size: 22px;
+  color: #302d49;
+}
+
+/* Форма добавления */
+.App form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding: 20px;
+  background: #f7f6fc;
+  border-radius: 14px;
+}
+
+.App input {
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid #dcd9eb;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #25243a;
+  font-size: 14px;
+}
+
+.App form > input[type="text"] {
+  flex: 1 1 200px;
+}
+
+.App form > input[type="date"] {
+  flex: 1 1 150px;
+}
+
+.App form label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #55516d;
+}
+
+.App form label input {
+  width: 75px;
+}
+
+.App input:focus {
+  outline: 2px solid #8b7be8;
+  border-color: transparent;
+}
+
+/* Кнопки */
+.App button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 9px;
+  background: #6857c8;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.App button:hover {
+  background: #5141ae;
+  transform: translateY(-1px);
+}
+
+.App form button {
+  background: #5141ae;
+  font-weight: bold;
+}
+
+/* Счётчики */
+.App > p {
+  display: inline-block;
+  margin: 20px 10px 0 0;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: #f0eefb;
+  color: #5141ae;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Кнопки фильтрации */
+.App > div:has(> button) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.App > div:has(> button) button {
+  background: #eeecf7;
+  color: #5141ae;
+}
+
+.App > div:has(> button) button:hover {
+  background: #ded9f4;
+}
+
+.App > div:has(> button) button:last-child {
+  margin-left: auto;
+  background: #fae9ec;
+  color: #b43e58;
+}
+
+.App > div:has(> button) button:last-child:hover {
+  background: #f5d6dd;
+}
+
+/* Список целей */
+.App ul {
+  display: grid;
+  gap: 14px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.App li {
+  padding: 20px;
+  border: 1px solid #e8e5f2;
+  border-radius: 13px;
+  background: #ffffff;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.App li:hover {
+  box-shadow: 0 5px 18px rgba(55, 45, 100, 0.08);
+  transform: translateY(-2px);
+}
+
+.App li span {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #302d49;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.App li p {
+  margin: 7px 0;
+  color: #77738b;
+  font-size: 14px;
+}
+
+.App li button {
+  margin-top: 8px;
+  background: #fae9ec;
+  color: #b43e58;
+}
+
+.App li button:hover {
+  background: #f5d6dd;
+}
+
+.App li input {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+/* Адаптация для телефона */
+@media (max-width: 600px) {
+  .App {
+    width: calc(100% - 20px);
+    margin: 10px auto;
+    padding: 20px 15px;
   }
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
+  .App h1 {
+    font-size: 27px;
   }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
+
+  .App form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .App form label {
+    justify-content: space-between;
+  }
+
+  .App form label input {
+    width: 90px;
+  }
+
+  .App form button {
+    width: 100%;
+  }
+
+  .App > div:has(> button) button:last-child {
+    margin-left: 0;
   }
 }
